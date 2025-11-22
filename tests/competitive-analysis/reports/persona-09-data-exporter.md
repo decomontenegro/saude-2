@@ -1,0 +1,1 @@
+✅ Opção de export encontrada: text=/relatório|report/i

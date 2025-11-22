@@ -1,0 +1,23 @@
+{
+  "timestamp": "2025-11-18T13:17:21.677Z",
+  "testName": "Complete OCR Flow Test",
+  "success": false,
+  "steps": {
+    "welcomeScreenLoaded": true,
+    "reachedOcrScreen": true,
+    "clickedGallery": true,
+    "imageUploaded": true,
+    "processAttempted": true
+  },
+  "results": {
+    "foundMedicamento": true,
+    "foundDosagem": false,
+    "foundFrequencia": false
+  },
+  "apiCalls": [],
+  "apiCallCount": 0,
+  "errors": [],
+  "errorCount": 0,
+  "networkErrors": [],
+  "networkErrorCount": 0
+}

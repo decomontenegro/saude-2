@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "medications": [
+    {
+      "name": "Zyloric",
+      "dosage": "100mg",
+      "frequency": "1x/dia",
+      "duration": "Uso Contínuo",
+      "instructions": "",
+      "timeOfDay": ""
+    },
+    {
+      "name": "Plasil",
+      "dosage": "10mg",
+      "frequency": "3x/dia",
+      "duration": "",
+      "instructions": "se náusea ou vômito",
+      "timeOfDay": ""
+    },
+    {
+      "name": "Luftal",
+      "dosage": "40mg",
+      "frequency": "8/8h",
+      "duration": "",
+      "instructions": "se gases",
+      "timeOfDay": ""
+    },
+    {
+      "name": "Dipirona Sódica",
+      "dosage": "1g",
+      "frequency": "6/6h",
+      "duration": "",
+      "instructions": "se dor leve ou T > ou = 37,8°C",
+      "timeOfDay": ""
+    },
+    {
+      "name": "Ondansetrona",
+      "dosage": "8mg",
+      "frequency": "8/8h",
+      "duration": "",
+      "instructions": "se náusea ou vômito",
+      "timeOfDay": ""
+    },
+    {
+      "name": "Dramin B6 (50+10)",
+      "dosage": "",
+      "frequency": "8/8h",
+      "duration": "",
+      "instructions": "se náusea ou vômito",
+      "timeOfDay": ""
+    },
+    {
+      "name": "Muvinlax",
+      "dosage": "1 envelope 14g",
+      "frequency": "1x/dia",
+      "duration": "",
+      "instructions": "se obstipação",
+      "timeOfDay": ""
+    }
+  ],
+  "confidence": 0.95,
+  "processingTime": 33915
+}

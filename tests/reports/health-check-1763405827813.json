@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "errors": [
+    {
+      "type": "bundle",
+      "category": "unknown",
+      "message": "Root element is empty (blank page)",
+      "severity": "critical"
+    },
+    {
+      "type": "console",
+      "category": "unknown",
+      "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "severity": "medium"
+    },
+    {
+      "type": "console",
+      "category": "unknown",
+      "message": "Refused to execute script from 'http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app' because its MIME type ('application/json') is not executable, and strict MIME type checking is enabled.",
+      "severity": "medium"
+    }
+  ],
+  "warnings": [],
+  "timestamp": "2025-11-17T18:57:07.754Z"
+}

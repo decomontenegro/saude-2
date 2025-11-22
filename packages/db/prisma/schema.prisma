@@ -1,0 +1,232 @@
+// Prisma Schema para Health Medication Manager
+// Base de dados: PostgreSQL via Supabase
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ==================== MODELS ====================
+
+model User {
+  id                      String    @id @default(uuid())
+  email                   String    @unique
+  name                    String
+  photoUrl                String?
+  birthDate               DateTime?
+  interfaceMode           String    @default("default") // default | simple | caregiver
+  plan                    String    @default("free") // free | premium | family
+  subscriptionStatus      String?   // active | cancelled | expired | trial
+  subscriptionExpiresAt   DateTime?
+  subscriptionProductId   String?   // RevenueCat product ID
+  revenueCatUserId        String?   // RevenueCat user ID
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  // Relações
+  medications     Medication[]
+  medicationLogs  MedicationLog[]
+  prescriptions   Prescription[]
+  dailyNotes      DailyNote[]
+  caregiversFor   Caregiver[] @relation("patient")
+  caringFor       Caregiver[] @relation("caregiver")
+
+  @@index([email])
+  @@index([plan])
+}
+
+model Medication {
+  id                    String   @id @default(uuid())
+  userId                String
+  name                  String
+  dosage                String
+  frequencyType         String   // daily | specific_days | interval_hours | as_needed
+  frequencyValue        Json     // {"days": ["mon", "wed", "fri"]} ou {"hours": 6}
+  timesOfDay            Json     // [{"time": "08:00", "period": "morning", "instruction": "em jejum"}]
+  durationType          String   // continuous | days | until_date
+  durationValue         Int?
+  durationEndDate       DateTime?
+  administrationRoute   String   // oral | topical | injectable | etc
+  specialInstructions   String?
+  functionDescription   String?  // Para que serve o medicamento
+  stockQuantity         Int?
+  stockAlertThreshold   Int?
+  expirationDate        DateTime? // Data de validade principal
+  active                Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  // Relações
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  logs                  MedicationLog[]
+  batches               MedicationBatch[]
+  inventoryTransactions InventoryTransaction[]
+  
+  @@index([userId])
+  @@index([active])
+}
+
+model MedicationLog {
+  id              String    @id @default(uuid())
+  medicationId    String
+  userId          String
+  scheduledTime   DateTime
+  takenAt         DateTime?
+  status          String    // taken | skipped | delayed | pending
+  skipReason      String?
+  mood            Int?      // 1-4 (emoji: 1=😊, 2=😐, 3=😕, 4=😣)
+  notes           String?
+  createdAt       DateTime  @default(now())
+  
+  // Relações
+  medication      Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+  user            User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([medicationId])
+  @@index([scheduledTime])
+  @@index([status])
+}
+
+model Prescription {
+  id              String    @id @default(uuid())
+  userId          String
+  imageUrl        String
+  doctorName      String?
+  date            DateTime
+  extractedText   String?
+  ocrConfidence   Float?
+  processed       Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  
+  // Relações
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([processed])
+}
+
+model DailyNote {
+  id          String   @id @default(uuid())
+  userId      String
+  date        DateTime @db.Date
+  notes       String?
+  mood        Int?     // 1-4 (emoji)
+  symptoms    Json?    // Array de sintomas
+  sideEffects Json?    // Array de efeitos colaterais
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relações
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+}
+
+model Caregiver {
+  id              String   @id @default(uuid())
+  patientId       String
+  caregiverId     String
+  permissionLevel String   // view | edit | notify
+  accepted        Boolean  @default(false)
+  inviteToken     String?  @unique
+  createdAt       DateTime @default(now())
+  acceptedAt      DateTime?
+  
+  // Relações
+  patient         User     @relation("patient", fields: [patientId], references: [id], onDelete: Cascade)
+  caregiver       User     @relation("caregiver", fields: [caregiverId], references: [id], onDelete: Cascade)
+  
+  @@unique([patientId, caregiverId])
+  @@index([patientId])
+  @@index([caregiverId])
+  @@index([inviteToken])
+}
+
+// Tabela para controlar limites do plano gratuito
+model UsageLimit {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  medicationCount   Int      @default(0)
+  ocrUsageMonth     Int      @default(0)
+  lastOcrReset      DateTime @default(now())
+  caregiverCount    Int      @default(0)
+  updatedAt         DateTime @updatedAt
+  
+  @@index([userId])
+}
+
+// Tabela para streak e gamificação
+model UserStreak {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  currentStreak     Int      @default(0)
+  longestStreak     Int      @default(0)
+  lastCompletedDate DateTime?
+  totalDaysTracked  Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@index([userId])
+}
+
+// Tabela para achievements/conquistas
+model Achievement {
+  id          String   @id @default(uuid())
+  userId      String
+  type        String   // "streak_7" | "streak_30" | "perfect_week" | etc
+  unlockedAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([type])
+}
+
+// Tabela para rastrear lotes de medicamentos (múltiplas validades)
+model MedicationBatch {
+  id              String   @id @default(uuid())
+  medicationId    String
+  batchNumber     String?
+  quantity        Int
+  expirationDate  DateTime
+  purchaseDate    DateTime @default(now())
+  purchasePrice   Float?
+  location        String?  // "Armário", "Geladeira", etc
+  notes           String?
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relações
+  medication      Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+
+  @@index([medicationId])
+  @@index([expirationDate])
+  @@index([active])
+}
+
+// Tabela para histórico de transações de estoque
+model InventoryTransaction {
+  id              String   @id @default(uuid())
+  medicationId    String
+  type            String   // "purchase" | "consumption" | "disposal" | "adjustment"
+  quantityChange  Int      // Positivo para entrada, negativo para saída
+  quantityAfter   Int      // Quantidade total após a transação
+  reason          String?  // "Tomado", "Compra", "Vencido", "Ajuste manual"
+  notes           String?
+  relatedLogId    String?  // Link para MedicationLog se foi consumo por dose
+  createdAt       DateTime @default(now())
+
+  // Relações
+  medication      Medication @relation(fields: [medicationId], references: [id], onDelete: Cascade)
+
+  @@index([medicationId])
+  @@index([type])
+  @@index([createdAt])
+}
+

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-11-18T13:01:39.514Z",
+  "errors": [],
+  "errorCount": 0,
+  "finalScreenContains": {
+    "onboarding": false,
+    "medicamento": true,
+    "adicionar": false,
+    "fotografar": false,
+    "home": false
+  }
+}

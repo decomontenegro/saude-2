@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Health Medication Manager",
+    "slug": "health-med-manager",
+    "version": "0.1.0",
+    "scheme": "com.healthmed.app",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#78A8CF"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.healthmed.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Este app precisa acessar a câmera para escanear receitas médicas.",
+        "NSPhotoLibraryUsageDescription": "Este app precisa acessar suas fotos para fazer upload de receitas.",
+        "NSFaceIDUsageDescription": "Use Face ID para acessar o app de forma segura."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#78A8CF"
+      },
+      "package": "com.healthmed.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.USE_BIOMETRIC"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permitir que $(PRODUCT_NAME) acesse sua câmera para escanear receitas."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permitir que $(PRODUCT_NAME) acesse suas fotos para escanear receitas."
+        }
+      ]
+    ]
+  }
+}

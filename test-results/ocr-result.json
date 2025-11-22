@@ -1,0 +1,65 @@
+{
+  "medications": [
+    {
+      "name": "ZYLORIC",
+      "dosage": "100 MG CP",
+      "frequency": "1x/dia",
+      "duration": "Uso Contínuo",
+      "instructions": null,
+      "confidence": 0.95
+    },
+    {
+      "name": "PLASIL",
+      "dosage": "10 MG CP",
+      "frequency": "3x/dia",
+      "duration": null,
+      "instructions": "se náusea ou vômito",
+      "confidence": 0.95
+    },
+    {
+      "name": "LUFTAL",
+      "dosage": "40 MG CP",
+      "frequency": "8/8h",
+      "duration": null,
+      "instructions": "se gases",
+      "confidence": 0.95
+    },
+    {
+      "name": "DIPIRONA SÓDICA",
+      "dosage": "1G COMPRIMIDOS",
+      "frequency": "6/6h",
+      "duration": null,
+      "instructions": "se dor leve ou T > ou = a 37,8° C",
+      "confidence": 0.95
+    },
+    {
+      "name": "ONDANSETRONA",
+      "dosage": "8 MG COMPRIMIDOS ORODISPERSÍVEIS",
+      "frequency": "8/8h",
+      "duration": null,
+      "instructions": "se náusea ou vômito",
+      "confidence": 0.95
+    },
+    {
+      "name": "DRAMIN B6",
+      "dosage": "(50+10) MG COMPRIMIDOS REVESTIDOS",
+      "frequency": "8/8h",
+      "duration": null,
+      "instructions": "se náusea ou vômito",
+      "confidence": 0.95
+    },
+    {
+      "name": "MUVINLAX",
+      "dosage": "PÓ ORAL ENVELOPE14G",
+      "frequency": "1x/dia",
+      "duration": null,
+      "instructions": "se obstipação",
+      "confidence": 0.95
+    }
+  ],
+  "doctorName": "Dra. LauerReiro de Matos",
+  "crm": "237266",
+  "patientName": "Daniella de Figueiredo Sampaio Gondim",
+  "date": "2025-11-06",
+  "confidence": 0.95
+}

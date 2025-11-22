@@ -1,0 +1,18 @@
+{
+  "totalIterations": 1,
+  "startTime": "2025-11-17T20:11:33.685Z",
+  "endTime": "2025-11-17T20:11:33.685Z",
+  "finalStatus": "failed",
+  "totalErrors": 5,
+  "totalFixed": 0,
+  "iterations": [
+    {
+      "iteration": 1,
+      "timestamp": "2025-11-17T20:11:33.685Z",
+      "status": "failed",
+      "errorsFound": 5,
+      "fixesAttempted": 2,
+      "fixesSucceeded": 0
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "iteration": 1,
+  "timestamp": "2025-11-17T18:57:08.034Z",
+  "healthCheck": {
+    "passed": false,
+    "errors": [
+      {
+        "type": "bundle",
+        "category": "unknown",
+        "message": "Root element is empty (blank page)",
+        "severity": "critical"
+      },
+      {
+        "type": "console",
+        "category": "unknown",
+        "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "severity": "medium"
+      },
+      {
+        "type": "console",
+        "category": "unknown",
+        "message": "Refused to execute script from 'http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app' because its MIME type ('application/json') is not executable, and strict MIME type checking is enabled.",
+        "severity": "medium"
+      }
+    ],
+    "warnings": [],
+    "timestamp": "2025-11-17T18:57:07.754Z"
+  },
+  "fixes": [
+    {
+      "error": {
+        "type": "bundle",
+        "category": "unknown",
+        "message": "Root element is empty (blank page)",
+        "severity": "critical"
+      },
+      "strategies": [
+        {
+          "name": "Clear Metro bundler cache",
+          "description": "Remove .expo and Metro cache",
+          "confidence": "medium",
+          "commands": [
+            "cd \"/Users/decostudio/pos doctor/apps/mobile\"",
+            "rm -rf .expo",
+            "rm -rf node_modules/.cache"
+          ],
+          "requiresRestart": true
+        }
+      ],
+      "success": false
+    }
+  ],
+  "finalStatus": "failed",
+  "summary": "Resolved 0/1 errors"
+}

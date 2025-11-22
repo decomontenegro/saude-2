@@ -1,0 +1,7 @@
+mobile-broken/
+node_modules/
+.expo/
+dist/
+build/
+*.config.js
+

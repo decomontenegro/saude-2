@@ -1,0 +1,13 @@
+{
+  "timestamp": "2025-11-18T12:57:39.463Z",
+  "testPassed": false,
+  "foundResults": false,
+  "errorCount": 0,
+  "errors": [],
+  "consoleLogCount": 20,
+  "pageContainsText": {
+    "medicamento": true,
+    "dosagem": false,
+    "frequencia": false
+  }
+}
